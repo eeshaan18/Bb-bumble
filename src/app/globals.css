@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Official BB Bumble Palette */
+  --color-cream: #F4ECE0;
+  --color-cream-muted: #E6DAC8;
+  --color-burgundy: #3B0B16;
+  --color-burgundy-rich: #5C1022;
+  --color-burgundy-deep: #1A0308;
+  --color-gold: #C5A059;
+  --color-gold-light: #EAD39C;
+
+  /* Official BB Bumble Typography */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-ui: var(--font-montserrat), sans-serif;
+  --font-body: var(--font-source-sans), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: #1A0308;
+  color: #F4ECE0;
+  overflow-x: hidden;
+  color-scheme: dark;
+}
+
+/* Custom BB Bumble Luxury Scrollbar — Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #140207;
+  border-left: 1px solid rgba(197, 160, 89, 0.14);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #8E6A2E 0%,
+    #C5A059 50%,
+    #8E6A2E 100%
+  );
+  border-radius: 9999px;
+  border: 1.5px solid #140207;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #C5A059 0%,
+    #EAD39C 50%,
+    #C5A059 100%
+  );
+}
+
+::-webkit-scrollbar-corner {
+  background: #140207;
+}
+
+/* Firefox Scrollbar Fallback */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #C5A059 #140207;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Architectural 3D Perspective for Royal Doors */
+.royal-stage {
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+.royal-panel-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Sculpted Antique-Gold Foil Text */
+.text-gold-foil {
+  background: linear-gradient(
+    180deg,
+    #F6E7C1 0%,
+    #DFC07D 42%,
+    #C5A059 72%,
+    #9C7838 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Organic Matte Venetian-Plaster Film Grain */
+.royal-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Subtle Golden-Hour Atmospheric Sunbeam Breathing */
+@keyframes sunbeam-breathe {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.56;
+  }
+}
+
+.animate-sunbeam {
+  animation: sunbeam-breathe 11s ease-in-out infinite;
+}
+
+/* Vertical Gold Scroll Thread Bead */
+@keyframes scroll-bead {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-bead {
+  animation: scroll-bead 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
