@@ -37,8 +37,8 @@ export default function ManifestoSection() {
     >
       {/* MOBILE / TABLET CINEMATIC STAGE — Keeps Both Cans Completely Unobstructed */}
       <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] lg:hidden">
-        <img
-          src="/brand/manifesto-study.png"
+        <img loading="lazy" decoding="async"
+          src="/brand/manifesto-study.webp"
           alt="The 4 PM Royal Study — BB Bumble Collagen and Clean Energy prebiotic fibre soda cans on gold-embroidered burgundy velvet"
           className="h-full w-full object-cover object-[72%_52%]"
         />
@@ -48,8 +48,8 @@ export default function ManifestoSection() {
 
       {/* DESKTOP FULL-BLEED ARCHITECTURAL STAGE — Fixed Background, Zero Cursor Drift */}
       <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
-        <img
-          src="/brand/manifesto-study.png"
+        <img loading="lazy" decoding="async"
+          src="/brand/manifesto-study.webp"
           alt="The 4 PM Royal Study — BB Bumble Collagen and Clean Energy prebiotic fibre soda cans on gold-embroidered burgundy velvet"
           className="h-full w-full object-cover object-center"
         />

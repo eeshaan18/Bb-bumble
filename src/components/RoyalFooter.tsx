@@ -2,8 +2,8 @@
 
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
-const LOGO_SRC = "/brand/BB logo 2.png";
-const HORIZONTAL_LOGO_SRC = "/brand/BB logo 4.png";
+const LOGO_SRC = "/brand/BB logo 2.webp";
+const HORIZONTAL_LOGO_SRC = "/brand/BB logo 4.webp";
 const USE_BLACK_BG_BLEND = true;
 
 const HOUSE_LINKS = [
@@ -23,8 +23,8 @@ export default function RoyalFooter() {
     <footer className="relative overflow-hidden bg-[#0B0104] text-cream">
       {/* FULL-BLEED MOONLIT SIRMOUR PALACE NIGHTFALL BACKDROP */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="/brand/footer-palace-night.png"
+        <img loading="lazy" decoding="async"
+          src="/brand/footer-palace-night.webp"
           alt="Moonlit Sirmour palace roofline overlooking misty Himalayan ridges at nightfall"
           className="h-full w-full object-cover object-bottom opacity-90"
         />
@@ -73,7 +73,7 @@ export default function RoyalFooter() {
               aria-label="House of BB Bumble"
               className="group relative shrink-0"
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={LOGO_SRC}
                 alt="BB Bumble Royal Crest"
                 className={`h-24 w-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-28 ${
@@ -192,7 +192,7 @@ export default function RoyalFooter() {
           {/* Warm Moonlight Glow Behind the Metallic Lockup */}
           <div className="absolute inset-x-1/4 top-1/2 h-28 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(197,160,89,0.22)_0%,transparent_72%)] blur-2xl" />
 
-          <img
+          <img loading="lazy" decoding="async"
             src={HORIZONTAL_LOGO_SRC}
             alt=""
             className="relative -my-8 w-full max-w-[540px] object-contain opacity-[0.46] brightness-105 contrast-110 drop-shadow-[0_10px_36px_rgba(197,160,89,0.24)] [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_48%,rgba(0,0,0,0.78)_74%,rgba(0,0,0,0.32)_96%)] sm:-my-14 sm:max-w-[740px] lg:-my-20 lg:max-w-[920px]"

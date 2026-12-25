@@ -545,8 +545,8 @@ export default function RoyalLedgerForm() {
     >
       {/* FULL-BLEED ROYAL ARCHIVAL CHAMBER BACKDROP — Opened Up So Arches & Sunbeams Glow Through */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="/brand/ledger-vault.png"
+        <img loading="lazy" decoding="async"
+          src="/brand/ledger-vault.webp"
           alt="House of BB Bumble Royal Archival Writing Chamber"
           className="h-full w-full object-cover object-center opacity-90"
         />
@@ -703,15 +703,15 @@ export default function RoyalLedgerForm() {
                           {activePrescription.previewMode === "dual" ? (
                             <div className="grid w-full shrink-0 grid-cols-2 gap-1.5 sm:w-[164px]">
                               <div className="aspect-[3/2] overflow-hidden border border-gold/40 bg-[#EFE6D8]">
-                                <img
-                                  src="/brand/studio-collagen-wide.png"
+                                <img loading="lazy" decoding="async"
+                                  src="/brand/studio-collagen-wide.webp"
                                   alt="Collagen Pour"
                                   className="h-full w-full object-cover object-center"
                                 />
                               </div>
                               <div className="aspect-[3/2] overflow-hidden border border-gold/40 bg-[#120206]">
-                                <img
-                                  src="/brand/studio-energy-wide.png"
+                                <img loading="lazy" decoding="async"
+                                  src="/brand/studio-energy-wide.webp"
                                   alt="Clean Energy Pour"
                                   className="h-full w-full object-cover object-center"
                                 />
@@ -719,11 +719,11 @@ export default function RoyalLedgerForm() {
                             </div>
                           ) : (
                             <div className="aspect-[3/2] w-full shrink-0 overflow-hidden border border-gold/40 bg-[#120206] sm:w-[144px]">
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={
                                   activePrescription.previewMode === "collagen"
-                                    ? "/brand/studio-collagen-wide.png"
-                                    : "/brand/studio-energy-wide.png"
+                                    ? "/brand/studio-collagen-wide.webp"
+                                    : "/brand/studio-energy-wide.webp"
                                 }
                                 alt={activePrescription.pourName}
                                 className="h-full w-full object-cover object-center"
@@ -815,8 +815,8 @@ export default function RoyalLedgerForm() {
                       {/* Matched 3:2 Dual Can Visual Strip */}
                       <div className="mt-5 grid grid-cols-2 gap-3">
                         <div className="overflow-hidden border border-gold/35 bg-[#EFE6D8]">
-                          <img
-                            src="/brand/studio-collagen-wide.png"
+                          <img loading="lazy" decoding="async"
+                            src="/brand/studio-collagen-wide.webp"
                             alt="BB Bumble Collagen Can for Day Service"
                             className="aspect-[3/2] w-full object-cover object-center"
                           />
@@ -825,8 +825,8 @@ export default function RoyalLedgerForm() {
                           </p>
                         </div>
                         <div className="overflow-hidden border border-gold/35 bg-[#120206]">
-                          <img
-                            src="/brand/studio-energy-wide.png"
+                          <img loading="lazy" decoding="async"
+                            src="/brand/studio-energy-wide.webp"
                             alt="BB Bumble Clean Energy Can for Lounge Service"
                             className="aspect-[3/2] w-full object-cover object-center"
                           />

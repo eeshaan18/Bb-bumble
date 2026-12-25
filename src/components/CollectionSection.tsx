@@ -36,7 +36,7 @@ const WORLDS: PourWorld[] = [
       { value: "Prebiotic", label: "Dietary Fibre" },
       { value: "0g", label: "Added Sugar" },
     ],
-    image: "/brand/studio-collagen-wide.png",
+    image: "/brand/studio-collagen-wide.webp",
     alt: "Chilled BB Bumble Champagne Cream Collagen prebiotic fibre soda can on white travertine stone with clear ice cubes",
     theme: "light",
   },
@@ -55,7 +55,7 @@ const WORLDS: PourWorld[] = [
       { value: "Prebiotic", label: "Dietary Fibre" },
       { value: "0g", label: "Added Sugar" },
     ],
-    image: "/brand/studio-energy-wide.png",
+    image: "/brand/studio-energy-wide.webp",
     alt: "Chilled BB Bumble Royal Burgundy Caffeine for Energy prebiotic fibre soda can on dark volcanic slate stone with crystal ice",
     theme: "dark",
   },
@@ -164,7 +164,7 @@ export default function CollectionSection() {
             >
               {/* UNOBSTRUCTED 3:2 STUDIO PHOTO STAGE (100% Full Can Always Visible) */}
               <div className="relative h-[clamp(440px,60vh,560px)] w-full shrink-0 overflow-hidden">
-                <img
+                <img loading="lazy" decoding="async"
                   src={world.image}
                   alt={world.alt}
                   className={`h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] ${
@@ -364,7 +364,7 @@ export default function CollectionSection() {
         {/* Exact 3:2 Container — Shows 100% of the Full Can on Mobile */}
         <div className="relative aspect-[3/2] w-full overflow-hidden">
           {WORLDS.map((w, idx) => (
-            <motion.img
+            <motion.img loading="lazy" decoding="async"
               key={`${w.id}-m-img`}
               src={w.image}
               alt={w.alt}

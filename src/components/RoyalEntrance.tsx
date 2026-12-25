@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "motion/react";
 
-const LOGO_SRC = "/brand/BB logo 2.png"; // Swap to transparent PNG once exported
+const LOGO_SRC = "/brand/BB logo 2.webp"; // Swap to transparent PNG once exported
 const USE_BLACK_BG_BLEND = true; // Set to false when using transparent PNG
-const DOORS_IMG = "/brand/royal-doors.png";
+const DOORS_IMG = "/brand/royal-doors.webp";
 
 type Stage = "sealed" | "opening" | "entered";
 

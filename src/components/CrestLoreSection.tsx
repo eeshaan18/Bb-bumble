@@ -29,7 +29,7 @@ const EMBLEMS: Emblem[] = [
     story:
       "Crowning the apex of the House crest, the Himalayan stag watches from high elevation—alert yet completely unhurried. Drawn from the stillness of Sirmour, it stands for a mind free of afternoon clutter.",
     craftNote: "Clean, composed clarity with zero sugar spikes or crash.",
-    image: "/brand/crest-hall-stag.png",
+    image: "/brand/crest-hall-stag.webp",
     alt: "Sculpted antique gold stag on embroidered burgundy velvet against sunlit Himalayan peaks",
     mobileFocus: "object-[76%_50%]",
   },
@@ -43,7 +43,7 @@ const EMBLEMS: Emblem[] = [
     story:
       "Standing in mirrored symmetry on either flank of the royal shield, the Twin Lions guard the poise between indulgence and discipline—reflecting our two sovereign pours: Collagen Radiance and Clean Energy.",
     craftNote: "Two distinct daily rituals, one zero-sugar prebiotic standard.",
-    image: "/brand/crest-hall-lions.png",
+    image: "/brand/crest-hall-lions.webp",
     alt: "Twin sculpted antique gold heraldic lions facing each other inside a sunlit sandstone palace arch",
     mobileFocus: "object-[72%_52%]",
   },
@@ -57,7 +57,7 @@ const EMBLEMS: Emblem[] = [
     story:
       "Inlaid within the jagged golden starburst at the heart of the crimson shield, six eight-pointed stars honour Sirmour's royal lineage and anchor the six non-negotiable pillars sealed inside every can.",
     craftNote: "Purity, prebiotic fibre, zero sugar, botanical depth, poise, and craft.",
-    image: "/brand/crest-hall-stars.png",
+    image: "/brand/crest-hall-stars.webp",
     alt: "Sculpted deep royal burgundy and antique gold heraldic shield inlaid with six eight-pointed royal stars",
     mobileFocus: "object-[74%_50%]",
   },
@@ -71,7 +71,7 @@ const EMBLEMS: Emblem[] = [
     story:
       "Suspended directly beneath the shield inside an heirloom oval medallion, the Golden Bee is the soul of BB · Bumble—turning wild mountain botanicals and prebiotic fibre into crisp, luminous effervescence.",
     craftNote: "Prebiotic dietary fibre crafted to nourish gut and skin from within.",
-    image: "/brand/crest-hall-bee.png",
+    image: "/brand/crest-hall-bee.webp",
     alt: "Sculpted antique gold oval honeybee medallion resting on travertine and embroidered velvet with white wildflowers",
     mobileFocus: "object-[76%_50%]",
   },
@@ -116,7 +116,7 @@ export default function CrestLoreSection() {
         {EMBLEMS.map((item, idx) => {
           const isCurrent = idx === activeIndex;
           return (
-            <motion.img
+            <motion.img loading="lazy" decoding="async"
               key={`${item.id}-mobile`}
               src={item.image}
               alt={item.alt}
@@ -141,7 +141,7 @@ export default function CrestLoreSection() {
         {EMBLEMS.map((item, idx) => {
           const isCurrent = idx === activeIndex;
           return (
-            <motion.img
+            <motion.img loading="lazy" decoding="async"
               key={`${item.id}-desktop`}
               src={item.image}
               alt={item.alt}

@@ -43,7 +43,7 @@ export default function HeroSection() {
       {/* LAYER 1: Fixed Full-Bleed Sirmour Palace Terrace (Zero cursor movement) */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <img
-          src="/brand/palace-hero.png"
+          src="/brand/palace-hero.webp"
           alt="Royal Himalayan Sirmour Palace Terrace at Golden Hour"
           className="h-full w-full object-cover object-center"
         />

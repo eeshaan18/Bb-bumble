@@ -41,6 +41,13 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${montserrat.variable} ${sourceSans.variable}`}
     >
+      <head>
+        <link rel="preload" as="image" href="/brand/royal-doors.webp" fetchPriority="high" />
+        <link rel="preload" as="image" href="/brand/BB logo 2.webp" fetchPriority="high" />
+        <link rel="preload" as="image" href="/brand/palace-hero.webp" fetchPriority="high" />
+      </head>
+
+
       <body className="bg-burgundy-deep text-cream font-body antialiased selection:bg-gold selection:text-burgundy">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
