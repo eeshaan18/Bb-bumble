@@ -173,12 +173,12 @@ export default function RoyalFooter() {
             </p>
             <div className="mt-2 flex flex-col items-center gap-1 md:items-end">
               <a
-                href="https://instagram.com/bbbumble"
+                href="https://www.instagram.com/bb_bumble_"
                 target="_blank"
                 rel="noreferrer"
                 className="group inline-flex items-center gap-1.5 font-display text-lg text-cream/90 transition-colors hover:text-gold-light sm:text-xl"
               >
-                <span>Instagram · @bbbumble</span>
+                <span>Instagram · @bb_bumble_</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-gold/75 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <span className="font-ui text-[8.5px] tracking-[0.26em] text-cream/48 uppercase">
