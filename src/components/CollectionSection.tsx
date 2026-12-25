@@ -87,7 +87,7 @@ export default function CollectionSection() {
               />
             </svg>
             <p className="font-ui text-[9.5px] font-medium tracking-[0.42em] text-gold-light uppercase sm:text-[10px]">
-              04 &nbsp;·&nbsp; The Two Pours
+              04  ·  The Two Pours
             </p>
             <svg
               width="11"
@@ -164,7 +164,9 @@ export default function CollectionSection() {
             >
               {/* UNOBSTRUCTED 3:2 STUDIO PHOTO STAGE (100% Full Can Always Visible) */}
               <div className="relative h-[clamp(440px,60vh,560px)] w-full shrink-0 overflow-hidden">
-                <img loading="lazy" decoding="async"
+                <img
+                  loading="lazy"
+                  decoding="async"
                   src={world.image}
                   alt={world.alt}
                   className={`h-full w-full object-cover object-center transition-all duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] ${
@@ -253,7 +255,7 @@ export default function CollectionSection() {
                       isLight ? "text-burgundy/78" : "text-gold-light/88"
                     }`}
                   >
-                    &ldquo;{world.ribbon}&rdquo;
+                    “{world.ribbon}”
                   </p>
 
                   {/* Concise Tasting Note (Always Visible — Zero Vertical Jump on Hover) */}
@@ -311,8 +313,8 @@ export default function CollectionSection() {
                     >
                       <span>
                         {FEATURES.enableCheckout
-                          ? "Reserve Batch 001"
-                          : "Request Batch 001"}
+                          ? "Reserve Now"
+                          : "Get Early Access"}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
                     </span>
@@ -334,7 +336,7 @@ export default function CollectionSection() {
             : "bg-[#120206] text-cream"
         }`}
       >
-        <div className="px-6 pt-7 pb-5 text-center">
+        <div className="px-5 pt-7 pb-5 text-center sm:px-6">
           <div
             className={`mx-auto grid max-w-xs grid-cols-2 border p-1 ${
               mobileWorld.theme === "light"
@@ -347,7 +349,7 @@ export default function CollectionSection() {
                 key={`${w.id}-m`}
                 type="button"
                 onClick={() => setMobileIdx(idx)}
-                className={`cursor-pointer py-2.5 font-ui text-[9px] font-semibold tracking-[0.22em] uppercase transition-colors ${
+                className={`cursor-pointer px-2 py-2.5 font-ui text-[8.5px] font-semibold tracking-[0.16em] uppercase transition-colors sm:text-[9px] sm:tracking-[0.22em] ${
                   idx === mobileIdx
                     ? mobileWorld.theme === "light"
                       ? "bg-burgundy text-cream"
@@ -364,7 +366,9 @@ export default function CollectionSection() {
         {/* Exact 3:2 Container — Shows 100% of the Full Can on Mobile */}
         <div className="relative aspect-[3/2] w-full overflow-hidden">
           {WORLDS.map((w, idx) => (
-            <motion.img loading="lazy" decoding="async"
+            <motion.img
+              loading="lazy"
+              decoding="async"
               key={`${w.id}-m-img`}
               src={w.image}
               alt={w.alt}
@@ -381,10 +385,10 @@ export default function CollectionSection() {
           ))}
         </div>
 
-        <div className="px-6 pt-6 pb-12">
-          <div className="flex items-center justify-between gap-2">
+        <div className="px-5 pt-6 pb-12 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p
-              className={`font-ui text-[8.5px] font-semibold tracking-[0.28em] uppercase ${
+              className={`font-ui text-[8.5px] font-semibold tracking-[0.22em] uppercase sm:tracking-[0.28em] ${
                 mobileWorld.theme === "light"
                   ? "text-[#8A6326]"
                   : "text-gold-light"
@@ -392,7 +396,7 @@ export default function CollectionSection() {
             >
               {mobileWorld.ritualTag}
             </p>
-            <span className="font-ui text-[8px] tracking-[0.24em] uppercase opacity-65">
+            <span className="font-ui text-[8px] tracking-[0.22em] uppercase opacity-65">
               {mobileWorld.serving}
             </span>
           </div>
@@ -411,21 +415,29 @@ export default function CollectionSection() {
           </h2>
 
           <p className="mt-1.5 font-display text-base italic opacity-85">
-            &ldquo;{mobileWorld.ribbon}&rdquo;
+            “{mobileWorld.ribbon}”
           </p>
 
           <p className="mt-3.5 font-body text-sm leading-relaxed opacity-85">
             {mobileWorld.description}
           </p>
 
-          <div className="mt-6 grid grid-cols-3 divide-x border-y py-3.5 border-current/15 divide-current/15">
+          <div className="mt-6 grid grid-cols-3 divide-x border-y border-current/15 py-3.5 divide-current/15">
             {mobileWorld.specs.map((spec, idx) => (
               <div
                 key={spec.label}
-                className={idx === 0 ? "pr-3" : idx === 1 ? "px-3" : "pl-3"}
+                className={
+                  idx === 0
+                    ? "pr-2 sm:pr-3"
+                    : idx === 1
+                    ? "px-2 sm:px-3"
+                    : "pl-2 sm:pl-3"
+                }
               >
-                <p className="font-display text-lg font-medium">{spec.value}</p>
-                <p className="mt-0.5 font-ui text-[7.5px] font-semibold tracking-[0.2em] uppercase opacity-75">
+                <p className="font-display text-base font-medium sm:text-lg">
+                  {spec.value}
+                </p>
+                <p className="mt-0.5 font-ui text-[7px] font-semibold tracking-[0.12em] uppercase opacity-75 sm:text-[7.5px] sm:tracking-[0.2em]">
                   {spec.label}
                 </p>
               </div>
@@ -441,9 +453,7 @@ export default function CollectionSection() {
             }`}
           >
             <span>
-              {FEATURES.enableCheckout
-                ? "Reserve Batch 001"
-                : "Request Batch 001 Access"}
+              {FEATURES.enableCheckout ? "Reserve Now" : "Get Early Access"}
             </span>
             <ArrowRight className="h-3.5 w-3.5" />
           </a>

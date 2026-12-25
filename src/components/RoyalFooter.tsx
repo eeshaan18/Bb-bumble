@@ -7,11 +7,11 @@ const HORIZONTAL_LOGO_SRC = "/brand/BB logo 4.webp";
 const USE_BLACK_BG_BLEND = true;
 
 const HOUSE_LINKS = [
-  { num: "01", label: "Palace Terrace", href: "#top" },
-  { num: "02", label: "The 4 PM Study", href: "#manifesto" },
+  { num: "01", label: "Home", href: "#top" },
+  { num: "02", label: "Our Story", href: "#manifesto" },
   { num: "03", label: "The Royal Crest", href: "#lore" },
   { num: "04", label: "The Two Pours", href: "#collection" },
-  { num: "05", label: "Private Vault", href: "#ledger" },
+  { num: "05", label: "Early Access", href: "#ledger" },
 ];
 
 export default function RoyalFooter() {
@@ -23,7 +23,9 @@ export default function RoyalFooter() {
     <footer className="relative overflow-hidden bg-[#0B0104] text-cream">
       {/* FULL-BLEED MOONLIT SIRMOUR PALACE NIGHTFALL BACKDROP */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="/brand/footer-palace-night.webp"
           alt="Moonlit Sirmour palace roofline overlooking misty Himalayan ridges at nightfall"
           className="h-full w-full object-cover object-bottom opacity-90"
@@ -45,7 +47,7 @@ export default function RoyalFooter() {
       {/* TOP ARCHITECTURAL GOLD HAIRLINE & 8-POINT ROYAL STAR */}
       <div
         aria-hidden="true"
-        className="relative z-10 mx-auto flex max-w-7xl items-center justify-center gap-4 px-6 sm:px-12 lg:px-14"
+        className="relative z-10 mx-auto flex max-w-7xl items-center justify-center gap-4 px-5 sm:px-12 lg:px-14"
       >
         <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/35 to-gold/70" />
         <svg
@@ -63,7 +65,7 @@ export default function RoyalFooter() {
         <span className="h-px flex-1 bg-gradient-to-l from-transparent via-gold/35 to-gold/70" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-10 sm:px-12 lg:px-14 lg:pt-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pt-20 pb-10 sm:px-12 lg:px-14 lg:pt-24">
         {/* 1. MONUMENTAL CENTRED CREST & HOUSE PROVENANCE */}
         <div className="flex flex-col items-center text-center">
           <div className="flex w-full max-w-3xl items-center gap-6 sm:gap-10">
@@ -73,7 +75,9 @@ export default function RoyalFooter() {
               aria-label="House of BB Bumble"
               className="group relative shrink-0"
             >
-              <img loading="lazy" decoding="async"
+              <img
+                loading="lazy"
+                decoding="async"
                 src={LOGO_SRC}
                 alt="BB Bumble Royal Crest"
                 className={`h-24 w-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:h-28 ${
@@ -96,7 +100,7 @@ export default function RoyalFooter() {
             the Sirmour hills.
           </p>
 
-          <p className="mt-4 font-ui text-[8.5px] font-medium tracking-[0.4em] text-gold-light/80 uppercase">
+          <p className="mt-4 font-ui text-[8.5px] font-medium tracking-[0.32em] text-gold-light/80 uppercase sm:tracking-[0.4em]">
             Sirmour Heritage  ·  Debuting 2027  ·  250 ml
           </p>
         </div>
@@ -106,7 +110,7 @@ export default function RoyalFooter() {
           aria-label="Footer House Directory"
           className="mt-14 border-y border-gold/22 py-5"
         >
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-12">
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:gap-x-12">
             {HOUSE_LINKS.map((item) => (
               <li key={item.num}>
                 <a
@@ -116,7 +120,7 @@ export default function RoyalFooter() {
                   <span className="font-display text-xs italic text-gold/65 transition-colors group-hover:text-gold-light">
                     {item.num}.
                   </span>
-                  <span className="font-ui text-[9.5px] font-medium tracking-[0.28em] text-cream/80 uppercase transition-colors group-hover:text-gold-light">
+                  <span className="font-ui text-[9px] font-medium tracking-[0.24em] text-cream/80 uppercase transition-colors group-hover:text-gold-light sm:text-[9.5px] sm:tracking-[0.28em]">
                     {item.label}
                   </span>
                 </a>
@@ -135,7 +139,7 @@ export default function RoyalFooter() {
             <div className="mt-2 flex flex-col items-center gap-1 md:items-start">
               <a
                 href="mailto:concierge@bbbumble.in"
-                className="font-display text-xl text-cream/90 transition-colors hover:text-gold-light"
+                className="font-display text-lg text-cream/90 transition-colors hover:text-gold-light sm:text-xl"
               >
                 concierge@bbbumble.in
               </a>
@@ -157,7 +161,7 @@ export default function RoyalFooter() {
                 <ArrowUp className="h-4 w-4" />
               </span>
               <span className="font-ui text-[8px] font-medium tracking-[0.34em] text-gold-light/75 uppercase transition-colors group-hover:text-cream">
-                Ascend To Terrace
+                Ascend
               </span>
             </button>
           </div>
@@ -172,13 +176,13 @@ export default function RoyalFooter() {
                 href="https://instagram.com/bbbumble"
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 font-display text-xl text-cream/90 transition-colors hover:text-gold-light"
+                className="group inline-flex items-center gap-1.5 font-display text-lg text-cream/90 transition-colors hover:text-gold-light sm:text-xl"
               >
                 <span>Instagram · @bbbumble</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-gold/75 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <span className="font-ui text-[8.5px] tracking-[0.26em] text-cream/48 uppercase">
-                Batch 001  ·  First Release 2027
+                First Release 2027
               </span>
             </div>
           </div>
@@ -192,7 +196,9 @@ export default function RoyalFooter() {
           {/* Warm Moonlight Glow Behind the Metallic Lockup */}
           <div className="absolute inset-x-1/4 top-1/2 h-28 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(197,160,89,0.22)_0%,transparent_72%)] blur-2xl" />
 
-          <img loading="lazy" decoding="async"
+          <img
+            loading="lazy"
+            decoding="async"
             src={HORIZONTAL_LOGO_SRC}
             alt=""
             className="relative -my-8 w-full max-w-[540px] object-contain opacity-[0.46] brightness-105 contrast-110 drop-shadow-[0_10px_36px_rgba(197,160,89,0.24)] [mask-image:linear-gradient(to_bottom,rgba(0,0,0,1)_48%,rgba(0,0,0,0.78)_74%,rgba(0,0,0,0.32)_96%)] sm:-my-14 sm:max-w-[740px] lg:-my-20 lg:max-w-[920px]"

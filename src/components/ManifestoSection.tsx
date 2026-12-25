@@ -37,7 +37,9 @@ export default function ManifestoSection() {
     >
       {/* MOBILE / TABLET CINEMATIC STAGE — Keeps Both Cans Completely Unobstructed */}
       <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9] lg:hidden">
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="/brand/manifesto-study.webp"
           alt="The 4 PM Royal Study — BB Bumble Collagen and Clean Energy prebiotic fibre soda cans on gold-embroidered burgundy velvet"
           className="h-full w-full object-cover object-[72%_52%]"
@@ -48,7 +50,9 @@ export default function ManifestoSection() {
 
       {/* DESKTOP FULL-BLEED ARCHITECTURAL STAGE — Fixed Background, Zero Cursor Drift */}
       <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="/brand/manifesto-study.webp"
           alt="The 4 PM Royal Study — BB Bumble Collagen and Clean Energy prebiotic fibre soda cans on gold-embroidered burgundy velvet"
           className="h-full w-full object-cover object-center"
@@ -72,7 +76,7 @@ export default function ManifestoSection() {
           }}
         />
 
-        {/* Deep Velvet Transitions from Hero Terrace & Into Crest Gallery */}
+        {/* Deep Velvet Transitions from Hero & Into Crest Gallery */}
         <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#160308] via-[#160308]/75 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#140207] via-[#140207]/70 to-transparent" />
       </div>
@@ -80,7 +84,7 @@ export default function ManifestoSection() {
       {/* Seamless Centred 8-Point Royal Star Seam at Exact Boundary */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center gap-4 px-6 pt-1"
+        className="pointer-events-none relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center gap-4 px-5 pt-1 sm:px-6"
       >
         <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/30 to-gold/55" />
         <svg
@@ -99,7 +103,7 @@ export default function ManifestoSection() {
       </div>
 
       {/* MAIN EDITORIAL COPY — Positioned Cleanly Over Left Carved Mahogany Wall */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-8 pb-16 sm:px-12 lg:px-14 lg:py-20">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-8 pb-16 sm:px-12 lg:px-14 lg:py-20">
         <div className="max-w-xl lg:max-w-[500px] xl:max-w-[540px]">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -108,9 +112,9 @@ export default function ManifestoSection() {
             transition={{ duration: 0.85, ease: [0.19, 1, 0.22, 1] }}
             className="flex items-center gap-3.5"
           >
-            <span className="h-px w-7 bg-gold/75" />
-            <p className="font-ui text-[9.5px] font-medium tracking-[0.4em] text-gold-light/95 uppercase sm:text-[10px]">
-              02 &nbsp;·&nbsp; The 4&nbsp;PM Standard
+            <span className="h-px w-6 bg-gold/75 sm:w-7" />
+            <p className="font-ui text-[9px] font-medium tracking-[0.28em] text-gold-light/95 uppercase sm:text-[10px] sm:tracking-[0.4em]">
+              02  ·  The 4 PM Standard
             </p>
           </motion.div>
 
@@ -119,11 +123,11 @@ export default function ManifestoSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.95, delay: 0.1, ease: [0.19, 1, 0.22, 1] }}
-            className="mt-5 font-display text-4xl font-normal leading-[1.04] tracking-[0.01em] text-cream drop-shadow-[0_8px_30px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-[58px]"
+            className="mt-5 font-display text-[34px] font-normal leading-[1.04] tracking-[0.01em] text-cream drop-shadow-[0_8px_30px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-[58px]"
           >
             You upgraded everything on your table.{" "}
             <span className="text-gold-foil mt-1.5 block italic font-medium">
-              Except your 4&nbsp;PM pour.
+              Except your 4 PM pour.
             </span>
           </motion.h2>
 
@@ -163,16 +167,16 @@ export default function ManifestoSection() {
                 key={spec.label}
                 className={
                   idx === 0
-                    ? "pr-3 sm:pr-5"
+                    ? "pr-2 sm:pr-5"
                     : idx === 1
-                    ? "px-3 sm:px-5"
-                    : "pl-3 sm:pl-5"
+                    ? "px-2 sm:px-5"
+                    : "pl-2 sm:pl-5"
                 }
               >
-                <p className="font-display text-2xl font-medium tracking-tight text-cream sm:text-[28px]">
+                <p className="font-display text-lg font-medium tracking-tight text-cream sm:text-[28px]">
                   {spec.value}
                 </p>
-                <p className="mt-1 font-ui text-[8.5px] font-medium tracking-[0.26em] text-gold-light/85 uppercase sm:text-[9px]">
+                <p className="mt-1 font-ui text-[7.5px] font-medium tracking-[0.14em] text-gold-light/85 uppercase sm:text-[9px] sm:tracking-[0.26em]">
                   {spec.label}
                 </p>
               </div>
@@ -190,7 +194,7 @@ export default function ManifestoSection() {
               href="#lore"
               className="group relative inline-flex items-center justify-center border border-gold/85 bg-[#1B0409]/80 p-[3px] shadow-[0_14px_38px_rgba(0,0,0,0.75)] backdrop-blur-sm transition-all duration-500 hover:border-gold-light"
             >
-              <span className="relative inline-flex items-center gap-3 overflow-hidden border border-gold/40 bg-gradient-to-b from-gold-light via-gold to-[#A8823D] px-7 py-3 font-ui text-[10px] font-semibold tracking-[0.3em] text-burgundy-deep uppercase transition-colors duration-500 group-hover:text-cream">
+              <span className="relative inline-flex items-center gap-3 overflow-hidden border border-gold/40 bg-gradient-to-b from-gold-light via-gold to-[#A8823D] px-6 py-3 font-ui text-[9.5px] font-semibold tracking-[0.24em] text-burgundy-deep uppercase transition-colors duration-500 group-hover:text-cream sm:px-7 sm:text-[10px] sm:tracking-[0.3em]">
                 <span className="absolute inset-0 translate-y-full bg-burgundy-deep transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0" />
                 <span className="relative z-10">Decode The Crest</span>
                 <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -199,7 +203,7 @@ export default function ManifestoSection() {
 
             <a
               href="#collection"
-              className="group inline-flex flex-col items-start gap-1.5 font-ui text-[10px] font-medium tracking-[0.3em] text-cream/90 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] transition-colors duration-300 hover:text-gold-light"
+              className="group inline-flex flex-col items-start gap-1.5 font-ui text-[10px] font-medium tracking-[0.26em] text-cream/90 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] transition-colors duration-300 hover:text-gold-light sm:tracking-[0.3em]"
             >
               <span>Explore The Two Pours</span>
               <span className="h-px w-full origin-left scale-x-50 bg-gold/80 transition-transform duration-500 ease-out group-hover:scale-x-100" />
@@ -209,16 +213,16 @@ export default function ManifestoSection() {
       </div>
 
       {/* ANCHORED EDITORIAL FOOTER BAR */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-8 sm:px-12 lg:px-14">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-12 lg:px-14">
         <div className="flex flex-col items-start justify-between gap-3 border-t border-gold/20 pt-5 sm:flex-row sm:items-center">
           <p className="font-display text-base italic tracking-[0.04em] text-cream/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
-            &ldquo;Not everything royal belongs in a museum.&rdquo;
+            “Not everything royal belongs in a museum.”
           </p>
 
           <div className="flex items-center gap-3">
             <span className="h-px w-6 bg-gold/60" />
-            <span className="font-ui text-[9px] tracking-[0.32em] text-gold-light/85 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-              Collagen &amp; Clean Energy &nbsp;·&nbsp; 16:00 Hrs
+            <span className="font-ui text-[8.5px] tracking-[0.24em] text-gold-light/85 uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-[9px] sm:tracking-[0.32em]">
+              Collagen & Clean Energy  ·  16:00 Hrs
             </span>
           </div>
         </div>

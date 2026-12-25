@@ -38,7 +38,7 @@ export default function HeroSection() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden bg-burgundy-deep px-6 pt-24 pb-6 text-center sm:pt-28 sm:pb-8"
+      className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden bg-burgundy-deep px-5 pt-24 pb-6 text-center sm:px-6 sm:pt-28 sm:pb-8"
     >
       {/* LAYER 1: Fixed Full-Bleed Sirmour Palace Terrace (Zero cursor movement) */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -76,7 +76,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.2 }}
-          className="font-ui text-[9px] font-medium tracking-[0.42em] text-gold-light/95 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-[10px]"
+          className="font-ui text-[9px] font-medium tracking-[0.32em] text-gold-light/95 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-[10px] sm:tracking-[0.42em]"
         >
           Provenance of the Hills
         </motion.p>
@@ -85,7 +85,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.0, delay: 0.35, ease: [0.19, 1, 0.22, 1] }}
-          className="mt-3 font-display text-5xl font-normal leading-[0.98] tracking-[0.04em] drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)] sm:text-6xl md:text-[76px] lg:text-[84px]"
+          className="mt-3 font-display text-[42px] font-normal leading-[0.98] tracking-[0.04em] drop-shadow-[0_10px_35px_rgba(0,0,0,0.9)] sm:text-6xl md:text-[76px] lg:text-[84px]"
         >
           <span className="text-cream">HERITAGE, </span>
           <span className="text-gold-foil italic font-medium">Repoured.</span>
@@ -97,7 +97,7 @@ export default function HeroSection() {
           transition={{ duration: 0.9, delay: 0.5 }}
           className="mt-3.5 max-w-md font-display text-lg italic leading-snug tracking-[0.03em] text-cream drop-shadow-[0_2px_18px_rgba(0,0,0,1)] sm:text-[21px]"
         >
-          Born in the Sirmour hills. Crafted for today's 4 PM ritual.
+          Born in the Sirmour hills. Crafted for today's 4 PM ritual.
         </motion.p>
 
         <motion.div
@@ -119,7 +119,7 @@ export default function HeroSection() {
             href={FEATURES.showLedger ? "#ledger" : "#lore"}
             className="group relative inline-flex items-center justify-center border border-gold/85 bg-[#1B0409]/80 p-[3px] shadow-[0_14px_38px_rgba(0,0,0,0.75)] backdrop-blur-sm transition-all duration-500 hover:border-gold-light"
           >
-            <span className="relative overflow-hidden border border-gold/40 bg-gradient-to-b from-gold-light via-gold to-[#A8823D] px-8 py-3 font-ui text-[10px] font-semibold tracking-[0.32em] text-burgundy-deep uppercase transition-colors duration-500 group-hover:text-cream sm:px-9">
+            <span className="relative overflow-hidden border border-gold/40 bg-gradient-to-b from-gold-light via-gold to-[#A8823D] px-6 py-3 font-ui text-[9.5px] font-semibold tracking-[0.24em] text-burgundy-deep uppercase transition-colors duration-500 group-hover:text-cream sm:px-9 sm:text-[10px] sm:tracking-[0.32em]">
               <span className="absolute inset-0 translate-y-full bg-burgundy-deep transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0" />
               <span className="relative z-10">
                 {FEATURES.showLedger
@@ -131,7 +131,7 @@ export default function HeroSection() {
 
           <a
             href="#manifesto"
-            className="group inline-flex flex-col items-center gap-1.5 font-ui text-[10px] font-medium tracking-[0.3em] text-cream/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,1)] transition-colors duration-300 hover:text-gold-light"
+            className="group inline-flex flex-col items-center gap-1.5 font-ui text-[10px] font-medium tracking-[0.26em] text-cream/95 uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,1)] transition-colors duration-300 hover:text-gold-light sm:tracking-[0.3em]"
           >
             <span>Read The Manifesto</span>
             <span className="h-px w-full origin-left scale-x-50 bg-gold/80 transition-transform duration-500 ease-out group-hover:scale-x-100" />

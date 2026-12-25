@@ -31,8 +31,8 @@ const NAV_ITEMS = [
   },
   {
     num: "05",
-    label: "The Royal Ledger",
-    subtitle: "Private Access & Seal",
+    label: "Early Access",
+    subtitle: "Find Your Pour",
     href: "#ledger",
   },
 ];
@@ -104,16 +104,16 @@ export default function RoyalEntrance({
         <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:gap-8 sm:px-12">
           {/* Left Navigation + Signature Split Gold Hairline */}
           <div className="flex items-center gap-5 sm:gap-8">
-            <nav className="flex items-center gap-6">
+            <nav className="hidden items-center gap-6 sm:flex">
               <a
                 href="#manifesto"
-                className="hidden font-ui text-[10px] tracking-[0.28em] text-cream/85 uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] transition-colors hover:text-gold-light md:inline-block"
+                className="hidden whitespace-nowrap font-ui text-[10px] tracking-[0.28em] text-cream/85 uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] transition-colors hover:text-gold-light md:inline-block"
               >
                 Philosophy
               </a>
               <a
                 href="#lore"
-                className="font-ui text-[9px] tracking-[0.28em] text-cream/90 uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] transition-colors hover:text-gold-light sm:text-[10px]"
+                className="whitespace-nowrap font-ui text-[10px] tracking-[0.28em] text-cream/90 uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] transition-colors hover:text-gold-light"
               >
                 The Crest
               </a>
@@ -125,7 +125,7 @@ export default function RoyalEntrance({
           <a
             href="#top"
             onClick={() => setMenuOpen(false)}
-            className="relative flex min-h-[60px] items-center justify-center px-1 sm:min-h-[72px]"
+            className="relative flex min-h-[56px] items-center justify-center px-1 sm:min-h-[72px]"
           >
             {hasOpened && (
               <motion.img
@@ -147,24 +147,26 @@ export default function RoyalEntrance({
             )}
           </a>
 
-          {/* Right Signature Split Gold Hairline + Ledger Link + Luxury Hamburger */}
+          {/* Right Signature Split Gold Hairline + Early Access Link + Luxury Hamburger */}
           <div className="flex items-center gap-4 sm:gap-7">
             <div className="h-px flex-1 bg-gradient-to-l from-gold/20 via-gold/55 to-gold/75" />
             <div className="flex items-center gap-5 sm:gap-7">
               <a
                 href="#ledger"
-                className="hidden font-ui text-[10px] tracking-[0.28em] text-gold-light uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] transition-colors hover:text-cream sm:inline-block"
+                className="hidden whitespace-nowrap font-ui text-[10px] tracking-[0.28em] text-gold-light uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] transition-colors hover:text-cream sm:inline-block"
               >
-                Royal Ledger
+                Early Access
               </a>
 
               {/* Architectural Luxury Hamburger Trigger */}
               <button
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
-                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-label={
+                  menuOpen ? "Close navigation menu" : "Open navigation menu"
+                }
                 aria-expanded={menuOpen}
-                className="group relative flex h-9 w-9 cursor-pointer flex-col items-end justify-center gap-[6px] border border-gold/35 bg-[#160308]/65 px-2 backdrop-blur-sm transition-colors duration-300 hover:border-gold focus:outline-none"
+                className="group relative flex h-9 w-9 shrink-0 cursor-pointer flex-col items-end justify-center gap-[6px] border border-gold/35 bg-[#160308]/65 px-2 backdrop-blur-sm transition-colors duration-300 hover:border-gold focus:outline-none"
               >
                 <span
                   className={`block h-[1.5px] bg-gold-light transition-all duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] ${
@@ -206,7 +208,7 @@ export default function RoyalEntrance({
               animate={{ x: "0%" }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.55, ease: [0.19, 1, 0.22, 1] }}
-              className="royal-texture fixed inset-y-0 right-0 z-35 flex w-full max-w-md flex-col justify-between border-l border-gold/25 bg-gradient-to-b from-[#20050B] via-[#180308] to-[#120206] px-8 pt-28 pb-10 shadow-[-24px_0_80px_rgba(0,0,0,0.85)] sm:px-12"
+              className="royal-texture fixed inset-y-0 right-0 z-[35] flex w-full max-w-[100vw] flex-col justify-between overflow-y-auto border-l border-gold/25 bg-gradient-to-b from-[#20050B] via-[#180308] to-[#120206] px-6 pt-24 pb-8 shadow-[-24px_0_80px_rgba(0,0,0,0.85)] sm:max-w-md sm:px-12 sm:pt-28 sm:pb-10"
             >
               <div>
                 <p className="font-ui text-[9px] tracking-[0.38em] text-gold/75 uppercase">
@@ -214,7 +216,7 @@ export default function RoyalEntrance({
                 </p>
                 <div className="mt-3 h-px w-full bg-gradient-to-r from-gold/45 to-transparent" />
 
-                <nav className="mt-8 flex flex-col">
+                <nav className="mt-6 flex flex-col sm:mt-8">
                   {NAV_ITEMS.map((item, idx) => (
                     <motion.a
                       key={item.num}
@@ -227,9 +229,9 @@ export default function RoyalEntrance({
                         delay: 0.08 + idx * 0.055,
                         ease: [0.19, 1, 0.22, 1],
                       }}
-                      className="group flex items-baseline justify-between border-b border-gold/12 py-4 transition-colors hover:border-gold/45"
+                      className="group flex flex-col gap-1 border-b border-gold/12 py-3.5 transition-colors hover:border-gold/45 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3 sm:py-4"
                     >
-                      <div className="flex items-baseline gap-4">
+                      <div className="flex items-baseline gap-3.5 sm:gap-4">
                         <span className="font-ui text-[10px] tracking-[0.24em] text-gold/65 transition-colors group-hover:text-gold-light">
                           {item.num}
                         </span>
@@ -237,7 +239,7 @@ export default function RoyalEntrance({
                           {item.label}
                         </span>
                       </div>
-                      <span className="font-ui text-[8.5px] tracking-[0.22em] text-cream/45 uppercase transition-colors group-hover:text-gold/80">
+                      <span className="pl-7 font-ui text-[8.5px] tracking-[0.22em] text-cream/45 uppercase transition-colors group-hover:text-gold/80 sm:pl-0 sm:text-right">
                         {item.subtitle}
                       </span>
                     </motion.a>
@@ -248,7 +250,7 @@ export default function RoyalEntrance({
               {/* Drawer Footer Provenance */}
               <div className="pt-8">
                 <div className="h-px w-full bg-gradient-to-r from-gold/35 via-gold/15 to-transparent" />
-                <div className="mt-5 flex items-center justify-between">
+                <div className="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
                     <p className="font-ui text-[9px] tracking-[0.3em] text-gold-light/85 uppercase">
                       BB · Bumble
@@ -261,7 +263,7 @@ export default function RoyalEntrance({
                     href="https://instagram.com/bbbumble"
                     target="_blank"
                     rel="noreferrer"
-                    className="border border-gold/35 px-3.5 py-1.5 font-ui text-[9px] tracking-[0.26em] text-cream/80 uppercase transition-colors hover:border-gold hover:text-gold-light"
+                    className="shrink-0 border border-gold/35 px-3.5 py-1.5 font-ui text-[9px] tracking-[0.26em] text-cream/80 uppercase transition-colors hover:border-gold hover:text-gold-light"
                   >
                     Instagram
                   </a>
@@ -385,7 +387,7 @@ export default function RoyalEntrance({
                 opacity: stage === "opening" ? 0 : 1,
               }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#120206] via-[#120206]/78 to-transparent px-6 pt-24 pb-8 text-center sm:pb-10"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-t from-[#120206] via-[#120206]/78 to-transparent px-5 pt-24 pb-8 text-center sm:px-6 sm:pb-10"
             >
               <p className="relative font-display text-lg italic tracking-[0.1em] text-cream/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-xl">
                 The Sovereign Pour
@@ -394,13 +396,13 @@ export default function RoyalEntrance({
               <button
                 type="button"
                 onClick={handleEnter}
-                className="pointer-events-auto group relative mt-4 cursor-pointer overflow-hidden border border-gold/80 bg-[#1B0409]/85 px-12 py-3.5 font-ui text-[10px] font-medium tracking-[0.38em] text-cream uppercase shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-sm transition-colors duration-500 hover:border-gold hover:text-burgundy-deep sm:text-[11px]"
+                className="pointer-events-auto group relative mt-4 cursor-pointer overflow-hidden border border-gold/80 bg-[#1B0409]/85 px-9 py-3.5 font-ui text-[10px] font-medium tracking-[0.3em] text-cream uppercase shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-sm transition-colors duration-500 hover:border-gold hover:text-burgundy-deep sm:px-12 sm:text-[11px] sm:tracking-[0.38em]"
               >
                 <span className="absolute inset-0 translate-y-full bg-gold transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0" />
                 <span className="relative z-10">Enter The House</span>
               </button>
 
-              <span className="relative mt-3.5 font-ui text-[9px] tracking-[0.34em] text-gold-light/70 uppercase">
+              <span className="relative mt-3.5 font-ui text-[8.5px] tracking-[0.22em] text-gold-light/70 uppercase sm:text-[9px] sm:tracking-[0.34em]">
                 Sirmour Heritage · Zero Sugar Prebiotic Soda
               </span>
             </motion.div>

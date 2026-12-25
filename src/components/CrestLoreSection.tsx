@@ -116,7 +116,9 @@ export default function CrestLoreSection() {
         {EMBLEMS.map((item, idx) => {
           const isCurrent = idx === activeIndex;
           return (
-            <motion.img loading="lazy" decoding="async"
+            <motion.img
+              loading="lazy"
+              decoding="async"
               key={`${item.id}-mobile`}
               src={item.image}
               alt={item.alt}
@@ -141,7 +143,9 @@ export default function CrestLoreSection() {
         {EMBLEMS.map((item, idx) => {
           const isCurrent = idx === activeIndex;
           return (
-            <motion.img loading="lazy" decoding="async"
+            <motion.img
+              loading="lazy"
+              decoding="async"
               key={`${item.id}-desktop`}
               src={item.image}
               alt={item.alt}
@@ -184,7 +188,7 @@ export default function CrestLoreSection() {
       {/* SEAMLESS 8-POINT ROYAL STAR SEAM BETWEEN SECTION 2 & SECTION 3 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-30 mx-auto flex w-full max-w-6xl items-center justify-center gap-4 px-6 pt-1"
+        className="pointer-events-none relative z-30 mx-auto flex w-full max-w-6xl items-center justify-center gap-4 px-5 pt-1 sm:px-6"
       >
         <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/30 to-gold/55" />
         <svg
@@ -203,9 +207,9 @@ export default function CrestLoreSection() {
       </div>
 
       {/* MAIN EDITORIAL CHAMBER STAGE — Floats Cleanly Over Shadowed Left Palace Wall */}
-      <div className="relative z-30 mx-auto w-full max-w-7xl px-6 pt-6 pb-10 sm:px-12 lg:px-14 lg:pt-24 lg:pb-12">
+      <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pt-6 pb-10 sm:px-12 lg:px-14 lg:pt-24 lg:pb-12">
         {/* Mobile Quick Emblem Switcher directly below sculpture */}
-        <div className="mb-8 grid grid-cols-4 gap-2 lg:hidden">
+        <div className="mb-8 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:hidden">
           {EMBLEMS.map((item, idx) => {
             const isCurrent = idx === activeIndex;
             return (
@@ -213,7 +217,7 @@ export default function CrestLoreSection() {
                 key={`${item.id}-m-tab`}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`cursor-pointer border px-2 py-2.5 text-center transition-all duration-300 ${
+                className={`cursor-pointer border px-2.5 py-2.5 text-center transition-all duration-300 ${
                   isCurrent
                     ? "border-gold bg-gold/15 text-gold-light"
                     : "border-gold/20 bg-[#180308]/80 text-cream/60 hover:border-gold/50 hover:text-cream"
@@ -222,7 +226,7 @@ export default function CrestLoreSection() {
                 <span className="block font-display text-sm italic">
                   {item.numeral}
                 </span>
-                <span className="mt-0.5 block font-ui text-[8px] tracking-[0.2em] uppercase">
+                <span className="mt-0.5 block font-ui text-[8px] tracking-[0.16em] uppercase sm:tracking-[0.2em]">
                   {item.tabLabel}
                 </span>
               </button>
@@ -232,14 +236,14 @@ export default function CrestLoreSection() {
 
         <div className="relative max-w-xl lg:max-w-[500px] xl:max-w-[530px]">
           {/* Section Archival Header + Live Emblem Counter */}
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
-              <span className="h-px w-7 bg-gold/75" />
-              <p className="font-ui text-[9.5px] font-medium tracking-[0.4em] text-gold-light/95 uppercase sm:text-[10px]">
-                03 &nbsp;·&nbsp; Decode The Crest
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-5 bg-gold/75 sm:w-7" />
+              <p className="font-ui text-[9px] font-medium tracking-[0.26em] text-gold-light/95 uppercase sm:text-[10px] sm:tracking-[0.4em]">
+                03  ·  Decode The Crest
               </p>
             </div>
-            <span className="font-ui text-[9px] tracking-[0.32em] text-cream/55 uppercase">
+            <span className="font-ui text-[8.5px] tracking-[0.22em] text-cream/55 uppercase sm:text-[9px] sm:tracking-[0.32em]">
               Emblem {active.numeral} / IV
             </span>
           </div>
@@ -258,13 +262,13 @@ export default function CrestLoreSection() {
                 {/* Monumental Whisper-Etched Roman Numeral Watermark */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 -left-3 select-none font-display text-[130px] leading-none italic text-gold/[0.08] sm:text-[156px]"
+                  className="pointer-events-none absolute -top-9 -left-2 select-none font-display text-[110px] leading-none italic text-gold/[0.08] sm:-top-10 sm:-left-3 sm:text-[156px]"
                 >
                   {active.numeral}
                 </span>
 
                 {/* Sculpted Two-Line Display Headline */}
-                <h2 className="relative font-display text-4xl font-normal leading-[1.02] tracking-[0.01em] text-cream drop-shadow-[0_8px_30px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-[62px]">
+                <h2 className="relative font-display text-[36px] font-normal leading-[1.03] tracking-[0.01em] text-cream drop-shadow-[0_8px_30px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-[62px]">
                   <span className="block">{active.titlePrefix}</span>
                   <span className="text-gold-foil mt-1 block italic font-medium">
                     {active.titleAccent}
@@ -272,7 +276,7 @@ export default function CrestLoreSection() {
                 </h2>
 
                 {/* Refined Heraldic Trait */}
-                <p className="relative mt-4 font-ui text-[9.5px] font-medium tracking-[0.32em] text-gold-light/90 uppercase sm:text-[10px]">
+                <p className="relative mt-4 font-ui text-[9px] font-medium tracking-[0.22em] text-gold-light/90 uppercase sm:text-[10px] sm:tracking-[0.32em]">
                   {active.trait}
                 </p>
 
@@ -299,7 +303,7 @@ export default function CrestLoreSection() {
       </div>
 
       {/* ARCHITECTURAL EXHIBITION BAR — Anchored Seamlessly Along Palace Floor */}
-      <div className="relative z-30 mx-auto w-full max-w-7xl px-6 pb-8 sm:px-12 lg:px-14 lg:pb-10">
+      <div className="relative z-30 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-12 lg:px-14 lg:pb-10">
         <div className="border-t border-gold/20 pt-0">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch lg:justify-between lg:gap-10">
             {/* Desktop Horizontal Four-Emblem Selector with Gliding Gold Beam */}
@@ -366,7 +370,7 @@ export default function CrestLoreSection() {
             </div>
 
             {/* Right Controls: Minimal Brass Arrows + Crisp Single-Line Next Section Trigger */}
-            <div className="flex items-center justify-between gap-6 pt-5 lg:shrink-0 lg:justify-end lg:border-l lg:border-gold/15 lg:pl-8">
+            <div className="flex items-center justify-between gap-4 pt-5 sm:gap-6 lg:shrink-0 lg:justify-end lg:border-l lg:border-gold/15 lg:pl-8">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -388,7 +392,7 @@ export default function CrestLoreSection() {
 
               <a
                 href="#collection"
-                className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-ui text-[10px] font-medium tracking-[0.28em] text-gold-light uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] transition-colors duration-300 hover:text-cream"
+                className="group inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-ui text-[9.5px] font-medium tracking-[0.22em] text-gold-light uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] transition-colors duration-300 hover:text-cream sm:text-[10px] sm:tracking-[0.28em]"
               >
                 <span>The Two Pours</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />

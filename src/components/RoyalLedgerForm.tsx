@@ -143,6 +143,9 @@ const CLOCK_NUMERALS: {
   { label: "XI", angle: 330, interactiveId: "XI_MORNING" },
 ];
 
+// Deterministic rounding prevents Node/Browser trig precision hydration mismatches
+const round = (n: number) => Number(n.toFixed(2));
+
 /** Center-Locked Architectural Brass Horology Dial */
 function BrassRitualDial({
   activeId,
@@ -229,10 +232,10 @@ function BrassRitualDial({
           return (
             <line
               key={i}
-              x1={160 + r1 * Math.cos(rad)}
-              y1={160 + r1 * Math.sin(rad)}
-              x2={160 + r2 * Math.cos(rad)}
-              y2={160 + r2 * Math.sin(rad)}
+              x1={round(160 + r1 * Math.cos(rad))}
+              y1={round(160 + r1 * Math.sin(rad))}
+              x2={round(160 + r2 * Math.cos(rad))}
+              y2={round(160 + r2 * Math.sin(rad))}
               stroke="#EAD39C"
               strokeWidth={isHour ? "1.2" : "0.55"}
               strokeOpacity={isHour ? "0.62" : "0.24"}
@@ -243,8 +246,8 @@ function BrassRitualDial({
         {/* Roman Numerals & Interactive Ceremonial Hour Stations (XI, IV, IX) */}
         {CLOCK_NUMERALS.map((item) => {
           const rad = ((item.angle - 90) * Math.PI) / 180;
-          const nx = 160 + 114 * Math.cos(rad);
-          const ny = 160 + 114 * Math.sin(rad);
+          const nx = round(160 + 114 * Math.cos(rad));
+          const ny = round(160 + 114 * Math.sin(rad));
           const isInteractive = Boolean(item.interactiveId);
           const isSelected = item.interactiveId === activeId;
 
@@ -316,7 +319,7 @@ function BrassRitualDial({
 
               <text
                 x={nx}
-                y={ny + 0.5}
+                y={round(ny + 0.5)}
                 textAnchor="middle"
                 dominantBaseline="central"
                 fill={isSelected ? "#FFF6DF" : "#EAD39C"}
@@ -402,7 +405,7 @@ function BrassRitualDial({
       </svg>
 
       {/* Tactile Hour Selector Pills Directly Beneath Dial */}
-      <div className="mt-4 grid w-full grid-cols-3 gap-2">
+      <div className="mt-4 grid w-full grid-cols-3 gap-1.5 sm:gap-2">
         {PRESCRIPTIONS.map((p) => {
           const isSelected = p.id === activeId;
           return (
@@ -410,16 +413,16 @@ function BrassRitualDial({
               key={p.id}
               type="button"
               onClick={() => onSelect(p.id)}
-              className={`cursor-pointer border px-2 py-2 text-center transition-all duration-300 ${
+              className={`cursor-pointer border px-1.5 py-2 text-center transition-all duration-300 sm:px-2 ${
                 isSelected
                   ? "border-gold bg-gold/20 text-gold-light shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
                   : "border-gold/22 bg-[#160308]/80 text-cream/65 hover:border-gold/55 hover:text-cream"
               }`}
             >
-              <span className="block font-display text-sm italic">
+              <span className="block whitespace-nowrap font-display text-xs italic sm:text-sm">
                 {p.roman} · {p.timeLabel}
               </span>
-              <span className="mt-0.5 block truncate font-ui text-[7.5px] tracking-[0.18em] uppercase opacity-80">
+              <span className="mt-0.5 block truncate font-ui text-[7px] tracking-[0.12em] uppercase opacity-80 sm:text-[7.5px] sm:tracking-[0.18em]">
                 {p.momentTitle.replace("The ", "")}
               </span>
             </button>
@@ -543,15 +546,17 @@ export default function RoyalLedgerForm() {
       id="ledger"
       className="relative overflow-hidden bg-[#120206] text-cream"
     >
-      {/* FULL-BLEED ROYAL ARCHIVAL CHAMBER BACKDROP — Opened Up So Arches & Sunbeams Glow Through */}
+      {/* FULL-BLEED ROYAL ARCHIVAL CHAMBER BACKDROP */}
       <div className="pointer-events-none absolute inset-0 z-0">
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="/brand/ledger-vault.webp"
           alt="House of BB Bumble Royal Archival Writing Chamber"
           className="h-full w-full object-cover object-center opacity-90"
         />
 
-        {/* Balanced Architectural Scrim (Reveals Arches & Velvet Writing Desk Without Crushing Contrast) */}
+        {/* Balanced Architectural Scrim */}
         <div
           className="absolute inset-0"
           style={{
@@ -566,7 +571,7 @@ export default function RoyalLedgerForm() {
       {/* SEAMLESS 8-POINT ROYAL STAR CHAPTER SEAM */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center gap-4 px-6 pt-2"
+        className="pointer-events-none relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center gap-4 px-5 pt-2 sm:px-6"
       >
         <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/30 to-gold/55" />
         <svg
@@ -584,8 +589,8 @@ export default function RoyalLedgerForm() {
         <span className="h-px flex-1 bg-gradient-to-l from-transparent via-gold/30 to-gold/55" />
       </div>
 
-      <div className="relative z-20 mx-auto max-w-7xl px-6 pt-16 pb-20 sm:px-12 lg:px-14 lg:pt-20 lg:pb-24">
-        {/* CENTRED ARCHIVAL HEADER + DUAL-TRACK VAULT SWITCHER */}
+      <div className="relative z-20 mx-auto max-w-7xl px-5 pt-16 pb-20 sm:px-12 lg:px-14 lg:pt-20 lg:pb-24">
+        {/* CENTRED ARCHIVAL HEADER + DUAL-TRACK SWITCHER */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -593,8 +598,8 @@ export default function RoyalLedgerForm() {
           transition={{ duration: 0.85, ease: [0.19, 1, 0.22, 1] }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="font-ui text-[9.5px] font-medium tracking-[0.42em] text-gold-light/95 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[10px]">
-            05  ·  The Sommelier & Private Vault
+          <p className="font-ui text-[9px] font-medium tracking-[0.28em] text-gold-light/95 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[10px] sm:tracking-[0.42em]">
+            05  ·  Find Your Pour & Early Access
           </p>
 
           <h2 className="mt-3 font-display text-4xl font-normal leading-[1.04] tracking-[0.01em] text-cream drop-shadow-[0_8px_30px_rgba(0,0,0,0.9)] sm:text-5xl lg:text-[54px]">
@@ -605,11 +610,11 @@ export default function RoyalLedgerForm() {
           </h2>
 
           {/* DUAL-TRACK ARCHITECTURAL MODE TABS */}
-          <div className="mx-auto mt-6 inline-grid grid-cols-2 border border-gold/45 bg-[#140207]/80 p-1 shadow-[0_14px_38px_rgba(0,0,0,0.6)] backdrop-blur-md">
+          <div className="mx-auto mt-6 grid w-full max-w-md grid-cols-2 border border-gold/45 bg-[#140207]/80 p-1 shadow-[0_14px_38px_rgba(0,0,0,0.6)] backdrop-blur-md sm:inline-grid sm:w-auto sm:max-w-none">
             <button
               type="button"
               onClick={() => handleTrackSwitch("COLLECTOR")}
-              className={`relative cursor-pointer px-5 py-2.5 font-ui text-[9px] font-semibold tracking-[0.26em] uppercase transition-colors duration-300 sm:px-8 sm:text-[9.5px] ${
+              className={`relative cursor-pointer px-2.5 py-2.5 font-ui text-[8px] font-semibold tracking-[0.14em] uppercase transition-colors duration-300 sm:px-8 sm:text-[9.5px] sm:tracking-[0.26em] ${
                 track === "COLLECTOR"
                   ? "text-burgundy-deep"
                   : "text-cream/75 hover:text-gold-light"
@@ -628,7 +633,7 @@ export default function RoyalLedgerForm() {
             <button
               type="button"
               onClick={() => handleTrackSwitch("HOSPITALITY")}
-              className={`relative cursor-pointer px-5 py-2.5 font-ui text-[9px] font-semibold tracking-[0.26em] uppercase transition-colors duration-300 sm:px-8 sm:text-[9.5px] ${
+              className={`relative cursor-pointer px-2.5 py-2.5 font-ui text-[8px] font-semibold tracking-[0.14em] uppercase transition-colors duration-300 sm:px-8 sm:text-[9.5px] sm:tracking-[0.26em] ${
                 track === "HOSPITALITY"
                   ? "text-burgundy-deep"
                   : "text-cream/75 hover:text-gold-light"
@@ -647,12 +652,12 @@ export default function RoyalLedgerForm() {
         </motion.div>
 
         {/* ================================================================ */}
-        {/* MAIN 12-COLUMN VAULT STAGE — BALANCED HEIGHT, ZERO DEAD SPACE    */}
+        {/* MAIN 12-COLUMN STAGE — BALANCED HEIGHT, ZERO DEAD SPACE          */}
         {/* ================================================================ */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-7 lg:mt-12 lg:grid-cols-12 lg:gap-8">
           {/* LEFT 6 COLUMNS: SOMMELIER HOROLOGY DIAL (Track I) OR HOSPITALITY BRIEF (Track II) */}
           <div className="lg:col-span-6">
-            <div className="relative flex h-full flex-col justify-between border border-gold/40 bg-[#140207]/68 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.68)] backdrop-blur-md sm:p-8">
+            <div className="relative flex h-full flex-col justify-between border border-gold/40 bg-[#140207]/68 p-5 shadow-[0_28px_80px_rgba(0,0,0,0.68)] backdrop-blur-md sm:p-8">
               {/* Precision Mitered Gold Corner Accents */}
               <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-gold-light/65" />
               <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-gold-light/65" />
@@ -670,11 +675,11 @@ export default function RoyalLedgerForm() {
                     className="flex h-full flex-col justify-between gap-6"
                   >
                     {/* Header Row */}
-                    <div className="flex items-center justify-between border-b border-gold/22 pb-3">
-                      <span className="font-ui text-[8.5px] font-semibold tracking-[0.34em] text-gold-light uppercase">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/22 pb-3">
+                      <span className="font-ui text-[8px] font-semibold tracking-[0.26em] text-gold-light uppercase sm:text-[8.5px] sm:tracking-[0.34em]">
                         Sommelier Ritual Concierge
                       </span>
-                      <span className="font-ui text-[8px] tracking-[0.26em] text-cream/60 uppercase">
+                      <span className="font-ui text-[8px] tracking-[0.22em] text-cream/60 uppercase sm:tracking-[0.26em]">
                         Select Hour · XI · IV · IX
                       </span>
                     </div>
@@ -703,14 +708,18 @@ export default function RoyalLedgerForm() {
                           {activePrescription.previewMode === "dual" ? (
                             <div className="grid w-full shrink-0 grid-cols-2 gap-1.5 sm:w-[164px]">
                               <div className="aspect-[3/2] overflow-hidden border border-gold/40 bg-[#EFE6D8]">
-                                <img loading="lazy" decoding="async"
+                                <img
+                                  loading="lazy"
+                                  decoding="async"
                                   src="/brand/studio-collagen-wide.webp"
                                   alt="Collagen Pour"
                                   className="h-full w-full object-cover object-center"
                                 />
                               </div>
                               <div className="aspect-[3/2] overflow-hidden border border-gold/40 bg-[#120206]">
-                                <img loading="lazy" decoding="async"
+                                <img
+                                  loading="lazy"
+                                  decoding="async"
                                   src="/brand/studio-energy-wide.webp"
                                   alt="Clean Energy Pour"
                                   className="h-full w-full object-cover object-center"
@@ -719,7 +728,9 @@ export default function RoyalLedgerForm() {
                             </div>
                           ) : (
                             <div className="aspect-[3/2] w-full shrink-0 overflow-hidden border border-gold/40 bg-[#120206] sm:w-[144px]">
-                              <img loading="lazy" decoding="async"
+                              <img
+                                loading="lazy"
+                                decoding="async"
                                 src={
                                   activePrescription.previewMode === "collagen"
                                     ? "/brand/studio-collagen-wide.webp"
@@ -732,7 +743,7 @@ export default function RoyalLedgerForm() {
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <p className="font-ui text-[8px] font-semibold tracking-[0.28em] text-gold-light uppercase">
+                            <p className="font-ui text-[8px] font-semibold tracking-[0.24em] text-gold-light uppercase sm:tracking-[0.28em]">
                               {activePrescription.shortTag}  · {" "}
                               {activePrescription.editionTag}
                             </p>
@@ -750,27 +761,27 @@ export default function RoyalLedgerForm() {
 
                         {/* Serving Protocol Micro-Specs */}
                         <div className="mt-4 grid grid-cols-3 divide-x divide-gold/20 border-t border-gold/18 pt-3.5 text-left">
-                          <div className="pr-3">
-                            <p className="font-ui text-[7.5px] tracking-[0.24em] text-gold-light/85 uppercase">
+                          <div className="pr-2 sm:pr-3">
+                            <p className="font-ui text-[7px] tracking-[0.2em] text-gold-light/85 uppercase sm:text-[7.5px] sm:tracking-[0.24em]">
                               Temp
                             </p>
-                            <p className="mt-0.5 font-display text-base text-cream">
+                            <p className="mt-0.5 font-display text-sm text-cream sm:text-base">
                               {activePrescription.serveTemp}
                             </p>
                           </div>
-                          <div className="px-3">
-                            <p className="font-ui text-[7.5px] tracking-[0.24em] text-gold-light/85 uppercase">
+                          <div className="px-2 sm:px-3">
+                            <p className="font-ui text-[7px] tracking-[0.2em] text-gold-light/85 uppercase sm:text-[7.5px] sm:tracking-[0.24em]">
                               Crystal
                             </p>
-                            <p className="mt-0.5 font-display text-base text-cream">
+                            <p className="mt-0.5 font-display text-sm text-cream sm:text-base">
                               {activePrescription.glassware}
                             </p>
                           </div>
-                          <div className="pl-3">
-                            <p className="font-ui text-[7.5px] tracking-[0.24em] text-gold-light/85 uppercase">
+                          <div className="pl-2 sm:pl-3">
+                            <p className="font-ui text-[7px] tracking-[0.2em] text-gold-light/85 uppercase sm:text-[7.5px] sm:tracking-[0.24em]">
                               Finish
                             </p>
-                            <p className="mt-0.5 font-display text-base text-cream">
+                            <p className="mt-0.5 font-display text-sm text-cream sm:text-base">
                               {activePrescription.garnish}
                             </p>
                           </div>
@@ -789,11 +800,11 @@ export default function RoyalLedgerForm() {
                     className="flex h-full flex-col justify-between gap-6"
                   >
                     <div>
-                      <div className="flex items-center justify-between border-b border-gold/22 pb-3">
-                        <span className="font-ui text-[8.5px] font-semibold tracking-[0.34em] text-gold-light uppercase">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/22 pb-3">
+                        <span className="font-ui text-[8px] font-semibold tracking-[0.26em] text-gold-light uppercase sm:text-[8.5px] sm:tracking-[0.34em]">
                           Trade & Hospitality Programme
                         </span>
-                        <span className="font-ui text-[8px] tracking-[0.26em] text-cream/60 uppercase">
+                        <span className="font-ui text-[8px] tracking-[0.22em] text-cream/60 uppercase sm:tracking-[0.26em]">
                           2027 Founding Stockists
                         </span>
                       </div>
@@ -815,22 +826,26 @@ export default function RoyalLedgerForm() {
                       {/* Matched 3:2 Dual Can Visual Strip */}
                       <div className="mt-5 grid grid-cols-2 gap-3">
                         <div className="overflow-hidden border border-gold/35 bg-[#EFE6D8]">
-                          <img loading="lazy" decoding="async"
+                          <img
+                            loading="lazy"
+                            decoding="async"
                             src="/brand/studio-collagen-wide.webp"
                             alt="BB Bumble Collagen Can for Day Service"
                             className="aspect-[3/2] w-full object-cover object-center"
                           />
-                          <p className="border-t border-burgundy/15 px-3 py-1.5 font-ui text-[7.5px] font-semibold tracking-[0.22em] text-burgundy uppercase">
+                          <p className="border-t border-burgundy/15 px-2.5 py-1.5 font-ui text-[7px] font-semibold tracking-[0.16em] text-burgundy uppercase sm:px-3 sm:text-[7.5px] sm:tracking-[0.22em]">
                             I · Day & Wellness
                           </p>
                         </div>
                         <div className="overflow-hidden border border-gold/35 bg-[#120206]">
-                          <img loading="lazy" decoding="async"
+                          <img
+                            loading="lazy"
+                            decoding="async"
                             src="/brand/studio-energy-wide.webp"
                             alt="BB Bumble Clean Energy Can for Lounge Service"
                             className="aspect-[3/2] w-full object-cover object-center"
                           />
-                          <p className="border-t border-gold/20 px-3 py-1.5 font-ui text-[7.5px] font-semibold tracking-[0.22em] text-gold-light uppercase">
+                          <p className="border-t border-gold/20 px-2.5 py-1.5 font-ui text-[7px] font-semibold tracking-[0.16em] text-gold-light uppercase sm:px-3 sm:text-[7.5px] sm:tracking-[0.22em]">
                             II · 4 PM & Lounge
                           </p>
                         </div>
@@ -848,7 +863,7 @@ export default function RoyalLedgerForm() {
                             {item.num}.
                           </span>
                           <div>
-                            <p className="font-ui text-[9px] font-semibold tracking-[0.26em] text-cream uppercase">
+                            <p className="font-ui text-[9px] font-semibold tracking-[0.24em] text-cream uppercase sm:tracking-[0.26em]">
                               {item.label}
                             </p>
                             <p className="mt-0.5 font-body text-xs text-cream/72">
@@ -866,7 +881,7 @@ export default function RoyalLedgerForm() {
 
           {/* RIGHT 6 COLUMNS: PRIVATE ALLOCATION FOLIO — ZERO EMPTY DEAD SPACE */}
           <div className="lg:col-span-6">
-            <div className="relative flex h-full flex-col border border-gold/40 bg-[#140207]/74 p-6 shadow-[0_28px_80px_rgba(0,0,0,0.68)] backdrop-blur-md sm:p-8 lg:p-9">
+            <div className="relative flex h-full flex-col border border-gold/40 bg-[#140207]/74 p-5 shadow-[0_28px_80px_rgba(0,0,0,0.68)] backdrop-blur-md sm:p-8 lg:p-9">
               {/* Precision Mitered Gold Corner Accents */}
               <span className="pointer-events-none absolute top-2.5 left-2.5 h-3.5 w-3.5 border-t border-l border-gold-light/65" />
               <span className="pointer-events-none absolute top-2.5 right-2.5 h-3.5 w-3.5 border-t border-r border-gold-light/65" />
@@ -886,12 +901,12 @@ export default function RoyalLedgerForm() {
                   >
                     {/* Folio Header */}
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/22 pb-3">
-                      <span className="font-ui text-[8.5px] font-semibold tracking-[0.34em] text-gold-light uppercase">
+                      <span className="font-ui text-[8px] font-semibold tracking-[0.26em] text-gold-light uppercase sm:text-[8.5px] sm:tracking-[0.34em]">
                         {track === "COLLECTOR"
-                          ? "Batch 001 · Private Allocation"
+                          ? "Private Allocation"
                           : "Request Private Tasting Kit"}
                       </span>
-                      <span className="font-ui text-[8px] tracking-[0.26em] text-cream/60 uppercase">
+                      <span className="font-ui text-[8px] tracking-[0.22em] text-cream/60 uppercase sm:tracking-[0.26em]">
                         {track === "COLLECTOR"
                           ? "48-Hr Early Access · 2027"
                           : "Direct Trade Concierge"}
@@ -901,21 +916,21 @@ export default function RoyalLedgerForm() {
                     {/* Track I: Synced Horology Readout + Interactive Chest Size */}
                     {track === "COLLECTOR" && (
                       <>
-                        <div className="flex items-center justify-between gap-4 border border-gold/35 bg-[#1F050D]/75 px-4 py-3">
+                        <div className="flex items-center justify-between gap-3 border border-gold/35 bg-[#1F050D]/75 px-3.5 py-3 sm:px-4">
                           <div className="min-w-0">
-                            <p className="font-ui text-[7.5px] tracking-[0.28em] text-gold-light/85 uppercase">
+                            <p className="font-ui text-[7.5px] tracking-[0.22em] text-gold-light/85 uppercase sm:tracking-[0.28em]">
                               Synced With Horology Dial ({activePrescription.roman} ·{" "}
                               {activePrescription.timeLabel})
                             </p>
-                            <p className="mt-0.5 truncate font-display text-xl text-cream">
+                            <p className="mt-0.5 truncate font-display text-lg text-cream sm:text-xl">
                               {activePrescription.pourName}{" "}
                               <span className="italic text-gold-light">
                                 {activePrescription.pourAccent}
                               </span>
                             </p>
                           </div>
-                          <span className="shrink-0 border border-gold/45 bg-gold/10 px-2.5 py-1 font-ui text-[7.5px] font-semibold tracking-[0.24em] text-gold-light uppercase">
-                            Batch 001
+                          <span className="shrink-0 border border-gold/45 bg-gold/10 px-2.5 py-1 font-ui text-[7.5px] font-semibold tracking-[0.2em] text-gold-light uppercase">
+                            2027
                           </span>
                         </div>
 
@@ -923,7 +938,7 @@ export default function RoyalLedgerForm() {
                           <label className="block font-ui text-[8.5px] font-semibold tracking-[0.3em] text-gold-light/90 uppercase">
                             Select Launch Chest
                           </label>
-                          <div className="mt-2.5 grid grid-cols-2 gap-3">
+                          <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                             {[
                               {
                                 id: "DISCOVERY_6" as ChestSize,
@@ -963,7 +978,9 @@ export default function RoyalLedgerForm() {
                                         : "border-gold/30"
                                     }`}
                                   >
-                                    {active && <Check className="h-3 w-3 stroke-[2.5]" />}
+                                    {active && (
+                                      <Check className="h-3 w-3 stroke-[2.5]" />
+                                    )}
                                   </span>
                                 </button>
                               );
@@ -1017,7 +1034,7 @@ export default function RoyalLedgerForm() {
                           <label className="block font-ui text-[8.5px] font-semibold tracking-[0.3em] text-gold-light/90 uppercase">
                             Establishment Category
                           </label>
-                          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                          <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                             {VENUE_TYPES.map((vt) => {
                               const selected = venueType === vt;
                               return (
@@ -1025,13 +1042,13 @@ export default function RoyalLedgerForm() {
                                   key={vt}
                                   type="button"
                                   onClick={() => setVenueType(vt)}
-                                  className={`flex cursor-pointer items-center justify-between gap-2 border px-3 py-2.5 text-left font-ui text-[8px] font-semibold tracking-[0.18em] uppercase transition-all duration-250 ${
+                                  className={`flex cursor-pointer items-center justify-between gap-2 border px-3.5 py-2.5 text-left font-ui text-[8.5px] font-semibold tracking-[0.16em] uppercase transition-all duration-250 sm:text-[8px] sm:tracking-[0.18em] ${
                                     selected
                                       ? "border-gold bg-gold/[0.2] text-cream shadow-[inset_0_0_18px_rgba(197,160,89,0.14)]"
                                       : "border-gold/22 bg-[#1A0308]/55 text-cream/65 hover:border-gold/55 hover:text-cream"
                                   }`}
                                 >
-                                  <span className="truncate">{vt}</span>
+                                  <span>{vt}</span>
                                   <span
                                     className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                                       selected
@@ -1135,12 +1152,12 @@ export default function RoyalLedgerForm() {
                       </p>
                     )}
 
-                    {/* LIVE DISPATCH SUMMARY PLAQUE (Fills Rhythm Naturally — Zero Awkward Gap Above CTA) */}
+                    {/* LIVE DISPATCH SUMMARY PLAQUE */}
                     <div className="mt-auto border-y border-gold/22 bg-[#1C040A]/55 px-4 py-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-ui text-[8px] font-semibold tracking-[0.28em] text-gold-light/90 uppercase">
                           {track === "COLLECTOR"
-                            ? "Your Batch 001 Allocation"
+                            ? "Your Early Access Allocation"
                             : "Complimentary Trade Tasting Kit"}
                         </span>
                         <span className="font-ui text-[8px] tracking-[0.24em] text-cream/55 uppercase">
@@ -1163,20 +1180,20 @@ export default function RoyalLedgerForm() {
                         disabled={submitting}
                         className="group relative inline-flex w-full cursor-pointer items-center justify-center border border-gold/85 bg-[#1B0409] p-[3px] shadow-[0_14px_36px_rgba(0,0,0,0.75)] transition-all duration-400 hover:border-gold-light disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        <span className="relative inline-flex w-full items-center justify-center gap-3 overflow-hidden border border-gold/40 bg-gradient-to-b from-gold-light via-gold to-[#A8823D] px-8 py-3.5 font-ui text-[10px] font-semibold tracking-[0.3em] text-burgundy-deep uppercase transition-colors duration-400 group-hover:text-cream">
+                        <span className="relative inline-flex w-full items-center justify-center gap-3 overflow-hidden border border-gold/40 bg-gradient-to-b from-gold-light via-gold to-[#A8823D] px-6 py-3.5 font-ui text-[9.5px] font-semibold tracking-[0.24em] text-burgundy-deep uppercase transition-colors duration-400 group-hover:text-cream sm:px-8 sm:text-[10px] sm:tracking-[0.3em]">
                           <span className="absolute inset-0 translate-y-full bg-burgundy-deep transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0" />
                           <span className="relative z-10">
                             {submitting
                               ? "Recording Entry..."
                               : track === "COLLECTOR"
-                              ? "Reserve Batch 001 Allocation"
+                              ? "Reserve Early Access"
                               : "Request Trade Tasting Kit"}
                           </span>
                           <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
                       </button>
 
-                      <p className="mt-3 text-center font-ui text-[8px] tracking-[0.24em] text-cream/52 uppercase">
+                      <p className="mt-3 text-center font-ui text-[8px] tracking-[0.22em] text-cream/52 uppercase sm:tracking-[0.24em]">
                         {track === "COLLECTOR"
                           ? "Private 48-hour dispatch window ahead of public 2027 launch"
                           : "Dedicated trade concierge response within 48 business hours"}
@@ -1200,7 +1217,7 @@ export default function RoyalLedgerForm() {
                             ? "Trade Concierge Logged"
                             : confirmed.alreadyRegistered
                             ? "Allocation Record Restored"
-                            : "Batch 001 Allocation Reserved"}
+                            : "Early Access Reserved"}
                         </span>
                         <span className="font-display text-lg italic text-gold-light">
                           No. {String(confirmed.registryNumber).padStart(4, "0")}
@@ -1244,9 +1261,9 @@ export default function RoyalLedgerForm() {
                             <span className="text-gold-light">
                               {confirmed.prescribedPour}
                             </span>{" "}
-                            is recorded in the 2027 Royal Ledger. You will
-                            receive private 48-hour early access before Batch
-                            001 opens to the public.
+                            is recorded for 2027 Early Access. You will receive
+                            private 48-hour early access before the public
+                            launch.
                           </>
                         )}
                       </p>
